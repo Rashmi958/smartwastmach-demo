@@ -1,3 +1,3 @@
 # smartwastmach-demo
 This is first git repository
-NAME RASHMI
+NAME RASHMI (raj)

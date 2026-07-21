@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Waste Bin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <h2>♻️ Smart Waste</h2>
+</nav>
+
+<section class="hero">
+
+<h1>Add New Waste Bin</h1>
+
+<form action="/add_bin" method="POST">
+
+<input type="text" name="location" placeholder="Enter Location">
+
+<br><br>
+
+<input type="text" name="status" placeholder="Status">
+
+<br><br>
+
+<input type="number" name="fill_level" placeholder="Fill Level">
+
+<br><br>
+
+<button type="submit">Add Bin</button>
+
+</form>
+
+</section>
+
+</body>
+</html>

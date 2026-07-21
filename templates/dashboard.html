@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav>
+    <h2>♻️ Smart Waste</h2>
+
+    <ul>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/add_bin">Add Bin</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="dashboard">
+
+    <h1>📊 Smart Waste Dashboard</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🗑️ Total Bins</h3>
+            <h1>{{ bins }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>♻️ Recycling</h3>
+            <h1>{{ recycle }}%</h1>
+        </div>
+
+        <div class="card">
+            <h3>🚛 Collection</h3>
+            <h1>{{ collection }}</h1>
+        </div>
+
+    </div>
+
+    <div class="btn-area">
+        <a href="/add_bin">
+            <button>Add New Bin</button>
+        </a>
+    </div>
+
+    <div class="table-box">
+
+        <h2>🗑️ Waste Bin List</h2>
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Fill Level</th>
+            </tr>
+
+            {% for bin in bin_list %}
+
+            <tr>
+
+                <td>{{ bin[0] }}</td>
+                <td>{{ bin[1] }}</td>
+                <td>{{ bin[2] }}</td>
+                <td>{{ bin[3] }}%</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
